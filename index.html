@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healobi — Mind Support That Fits Your Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F4C430;
+    --gold-soft: rgba(244, 196, 48, 0.12);
+    --gold-medium: rgba(244, 196, 48, 0.25);
+    --white: #F5F3F0;
+    --white-pure: #FAFAF8;
+    --charcoal: #1A1A1A;
+    --slate: #6B7280;
+    --green-muted: #7BA584;
+    --green-soft: rgba(123, 165, 132, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ═══ FLOATING PILL NAV ═══ */
+  .nav-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    padding: 1.2rem 2rem;
+    pointer-events: none;
+    transition: padding 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nav-wrapper.scrolled {
+    padding: 0.7rem 2rem;
+  }
+
+  nav {
+    pointer-events: all;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 900px;
+    padding: 0.85rem 1.2rem 0.85rem 1.4rem;
+    border-radius: 100px;
+    background: rgba(245, 243, 240, 0.65);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid rgba(244, 196, 48, 0.12);
+    box-shadow: 0 2px 20px rgba(26, 26, 26, 0.04), 0 0 0 0.5px rgba(244, 196, 48, 0.08);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nav-wrapper.scrolled nav {
+    max-width: 520px;
+    padding: 0.65rem 1rem 0.65rem 1.2rem;
+    background: rgba(245, 243, 240, 0.8);
+    box-shadow: 0 4px 24px rgba(26, 26, 26, 0.06), 0 0 0 0.5px rgba(244, 196, 48, 0.12);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .nav-logo img {
+    height: 26px;
+    width: auto;
+    transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nav-wrapper.scrolled .nav-logo img {
+    height: 22px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    transition: gap 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nav-wrapper.scrolled .nav-links {
+    gap: 1.4rem;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.3s;
+  }
+
+  .nav-wrapper.scrolled .nav-links a {
+    font-size: 0.82rem;
+  }
+
+  .nav-links a:hover {
+    color: var(--gold);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(244, 196, 48, 0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 30% 60%, rgba(244, 196, 48, 0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 70% 30%, rgba(244, 196, 48, 0.04) 0%, transparent 50%);
+    animation: heroGlow 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes heroGlow {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
+  }
+
+  .hero-wave {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 200px;
+    opacity: 0.12;
+  }
+
+  .hero-wave svg { width: 100%; height: 100%; }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Newsreader', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero h1 em { font-style: italic; }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: var(--slate);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-actions {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2.5rem;
+    background: var(--gold);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    box-shadow: 0 2px 20px rgba(244, 196, 48, 0.25);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(244, 196, 48, 0.35);
+  }
+
+  /* SECTION STYLES */
+  section { padding: 7rem 2rem; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .section-title {
+    font-family: 'Newsreader', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.05rem;
+    color: var(--slate);
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 500px;
+  }
+
+  .loop-intro {
+    text-align: center;
+    padding-bottom: 3rem;
+  }
+
+  .loop-intro .section-subtitle { margin: 0 auto; }
+
+  /* STEP SECTIONS */
+  .step-section {
+    padding: 5rem 2rem;
+    position: relative;
+  }
+
+  .step-section:nth-child(even) { background: var(--white-pure); }
+
+  .step-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .step-grid.reverse .step-text { order: 2; }
+  .step-grid.reverse .step-visual { order: 1; }
+
+  .step-number {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .step-headline {
+    font-family: 'Newsreader', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    line-height: 1.15;
+  }
+
+  .step-body {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--slate);
+    font-weight: 300;
+  }
+
+  .step-body strong {
+    color: var(--charcoal);
+    font-weight: 500;
+  }
+
+  /* SCREENSHOT FRAMES */
+  .phone-frame {
+    max-width: 300px;
+    margin: 0 auto;
+    border-radius: 36px;
+    overflow: hidden;
+    box-shadow: 0 8px 50px rgba(0,0,0,0.1), 0 2px 10px rgba(0,0,0,0.05);
+    border: 8px solid #1A1A1A;
+    position: relative;
+    background: #1A1A1A;
+  }
+
+  .phone-frame::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 20px;
+    background: #1A1A1A;
+    border-radius: 0 0 14px 14px;
+    z-index: 10;
+  }
+
+  .phone-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 28px;
+  }
+
+  .wide-frame {
+    max-width: 520px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 50px rgba(0,0,0,0.1), 0 2px 10px rgba(0,0,0,0.05);
+    border: 4px solid rgba(26, 26, 26, 0.08);
+    background: #fff;
+  }
+
+  .wide-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .dual-phones {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .dual-phones .phone-frame {
+    max-width: 230px;
+    flex-shrink: 0;
+  }
+
+  @keyframes floatSoft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .float-anim {
+    animation: floatSoft 5s ease-in-out infinite;
+  }
+
+  /* MOCKUP CARD */
+  .mockup-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 40px rgba(0,0,0,0.03);
+    border: 1px solid rgba(0,0,0,0.04);
+    overflow: hidden;
+  }
+
+  .verify-visual { padding: 1rem 0; }
+
+  .verify-graph {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .verify-graph-item { flex: 1; text-align: center; }
+
+  .verify-graph-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--slate);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+
+  .verify-graph-bar {
+    height: 100px;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .verify-graph-bar.before {
+    background: rgba(0,0,0,0.04);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .verify-graph-bar.after {
+    background: var(--green-soft);
+    border: 1px solid rgba(123, 165, 132, 0.2);
+  }
+
+  .verify-arrow { color: var(--slate); font-size: 1.2rem; flex-shrink: 0; }
+
+  .verify-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--green-soft);
+    color: var(--green-muted);
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  .verify-badge svg { width: 14px; height: 14px; }
+
+  /* INTEGRATION */
+  .integration {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 7rem 2rem;
+    text-align: center;
+  }
+
+  .integration .section-label { color: var(--gold); }
+  .integration .section-title { color: var(--white); }
+
+  .integration-body {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: rgba(245, 243, 240, 0.6);
+    max-width: 540px;
+    margin: 1.5rem auto 0;
+    font-weight: 300;
+  }
+
+  .integration-body strong { color: var(--white); font-weight: 500; }
+  .integration-accent { color: var(--gold); }
+
+  .loop-visual {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 3.5rem;
+    flex-wrap: wrap;
+  }
+
+  .loop-step { display: flex; align-items: center; gap: 1rem; }
+
+  .loop-node {
+    padding: 0.6rem 1.2rem;
+    border: 1px solid rgba(244, 196, 48, 0.25);
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(245, 243, 240, 0.7);
+    letter-spacing: 0.03em;
+    transition: all 0.3s;
+  }
+
+  .loop-node:hover { border-color: var(--gold); color: var(--gold); }
+  .loop-arrow { color: rgba(244, 196, 48, 0.35); font-size: 0.85rem; }
+
+  /* TRUST */
+  .trust { padding: 7rem 2rem; text-align: center; }
+
+  .trust-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.4rem;
+    background: var(--white-pure);
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    color: var(--slate);
+  }
+
+  .trust-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .trust-icon svg { width: 10px; height: 10px; color: var(--gold); }
+
+  /* FINAL CTA */
+  .final-cta {
+    padding: 8rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 60%, rgba(244, 196, 48, 0.1) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 70% 40%, rgba(244, 196, 48, 0.06) 0%, transparent 50%);
+  }
+
+  .final-cta .container { position: relative; z-index: 1; }
+
+  .final-cta .section-title {
+    max-width: 500px;
+    margin: 0 auto 2rem;
+  }
+
+  .final-subtext {
+    font-size: 0.85rem;
+    color: var(--slate);
+    margin-top: 1.2rem;
+    font-weight: 300;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem 2rem;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+  }
+
+  .footer-logo img {
+    height: 22px;
+    width: auto;
+    filter: brightness(0) saturate(100%) invert(45%) sepia(5%) saturate(500%) hue-rotate(185deg);
+  }
+
+  .footer-note { font-size: 0.75rem; color: #aaa; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .wave-path {
+    animation: waveFloat 6s ease-in-out infinite;
+  }
+
+  @keyframes waveFloat {
+    0%, 100% { d: path("M0,100 C100,80 200,120 300,100 C400,80 500,110 600,100"); }
+    50% { d: path("M0,100 C100,120 200,80 300,100 C400,110 500,85 600,100"); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-wrapper { padding: 0.8rem 1rem; }
+    .nav-wrapper.scrolled { padding: 0.5rem 1rem; }
+
+    nav { padding: 0.7rem 1rem 0.7rem 1.2rem; }
+    .nav-wrapper.scrolled nav { max-width: 360px; }
+
+    .nav-links { gap: 1.2rem; }
+    .nav-links a { font-size: 0.82rem; }
+    .nav-wrapper.scrolled .nav-links a { font-size: 0.75rem; }
+
+    section { padding: 5rem 1.5rem; }
+    .step-section { padding: 3.5rem 1.5rem; }
+
+    .step-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .step-grid.reverse .step-text { order: 1; }
+    .step-grid.reverse .step-visual { order: 2; }
+
+    .hero { padding: 7rem 1.5rem 4rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+
+    .phone-frame { max-width: 260px; }
+    .dual-phones .phone-frame { max-width: 165px; }
+    .dual-phones { gap: 0.8rem; }
+
+    .loop-visual { gap: 0.5rem; }
+    .loop-step { gap: 0.5rem; }
+    .loop-node { padding: 0.5rem 0.9rem; font-size: 0.7rem; }
+  }
+
+  /* GRAIN */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING PILL NAV -->
+<div class="nav-wrapper" id="navWrapper">
+  <nav>
+    <a class="nav-logo" href="#">
+      <img src="healobi-logo-orange.png" alt="Healobi">
+    </a>
+    <div class="nav-links">
+      <a href="#how-it-works">About</a>
+      <a href="#demo">Demo</a>
+      <a href="#waitlist-final">More</a>
+    </div>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 600 200" fill="none">
+      <path class="wave-path" d="M0,100 C100,80 200,120 300,100 C400,80 500,110 600,100" stroke="#F4C430" stroke-width="1.5" fill="none" opacity="0.5"/>
+      <path class="wave-path" d="M0,100 C100,110 200,85 300,100 C400,115 500,90 600,100" stroke="#F4C430" stroke-width="1" fill="none" opacity="0.3" style="animation-delay: -2s"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <h1>Mind support that<br>fits <em>your day.</em></h1>
+    <p class="hero-sub">Personalized mental support built into your real schedule, not separate from it.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('waitlist-final').scrollIntoView({behavior:'smooth'})">
+        Join Waitlist
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS INTRO -->
+<section class="loop-intro" id="how-it-works">
+  <div class="container reveal">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">A continuous support loop.</h2>
+    <p class="section-subtitle">From detection to sustained resilience.</p>
+  </div>
+</section>
+
+<!-- 01 DETECT -->
+<div class="step-section" id="demo">
+  <div class="step-grid reveal">
+    <div class="step-text">
+      <div class="step-number">01 Detect</div>
+      <h3 class="step-headline">Context-aware.</h3>
+      <p class="step-body">
+        Healobi begins with <strong>awareness</strong>. Not assumptions. Not endless surveys.<br><br>
+        It combines real-time physiological signals with daily context to detect subtle stress patterns, often before you consciously register them.
+      </p>
+    </div>
+    <div class="step-visual">
+      <div class="float-anim">
+        <div class="wide-frame">
+          <img src="biosignal-app.png" alt="Healobi biosignal detection showing real-time BPM, SpO2, HRV, and emotional state">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 ACT -->
+<div class="step-section">
+  <div class="step-grid reverse reveal">
+    <div class="step-text">
+      <div class="step-number">02 Act</div>
+      <h3 class="step-headline">Immediate. Low friction.</h3>
+      <p class="step-body">
+        When stress rises, Healobi responds with a short, guided intervention <strong>tailored to the moment</strong>.<br><br>
+        No long sessions. No pressure.<br>
+        Just what's possible right now.
+      </p>
+    </div>
+    <div class="step-visual">
+      <div class="dual-phones">
+        <div class="phone-frame" style="transform: rotate(-3deg) translateY(12px);">
+          <img src="act-therapy-1.png" alt="Healobi ACT exercise with grounding and observation">
+        </div>
+        <div class="phone-frame" style="transform: rotate(3deg);">
+          <img src="act-therapy-2.png" alt="Healobi physical stability exercise with guided emotional acceptance">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 VERIFY -->
+<div class="step-section">
+  <div class="step-grid reveal">
+    <div class="step-text">
+      <div class="step-number">03 Verify</div>
+      <h3 class="step-headline">Measured.</h3>
+      <p class="step-body">
+        Healobi <strong>verifies impact</strong>.<br><br>
+        Before and after. Support is no longer invisible. It becomes observable.
+      </p>
+    </div>
+    <div class="step-visual">
+      <div class="mockup-card">
+        <div class="verify-visual">
+          <div class="verify-graph">
+            <div class="verify-graph-item">
+              <div class="verify-graph-label">Before</div>
+              <div class="verify-graph-bar before">
+                <svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%">
+                  <path d="M5,50 C15,30 25,70 35,45 C45,20 55,75 65,40 C75,15 85,65 95,50" stroke="rgba(0,0,0,0.15)" stroke-width="2" fill="none"/>
+                </svg>
+              </div>
+            </div>
+            <div class="verify-arrow">→</div>
+            <div class="verify-graph-item">
+              <div class="verify-graph-label">After</div>
+              <div class="verify-graph-bar after">
+                <svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%">
+                  <path d="M5,50 C15,45 25,55 35,48 C45,42 55,54 65,50 C75,46 85,52 95,50" stroke="var(--green-muted)" stroke-width="2" fill="none"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="verify-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            HRV stabilized after reset
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 PERSONALIZE -->
+<div class="step-section">
+  <div class="step-grid reverse reveal">
+    <div class="step-text">
+      <div class="step-number">04 Personalize</div>
+      <h3 class="step-headline">Designed around you.</h3>
+      <p class="step-body">
+        Over time, Healobi learns recurring stress windows. It integrates short resets into your real schedule <strong>without creating overload</strong>.<br><br>
+        Short resets. Optimized timing. Designed for consistency.
+      </p>
+    </div>
+    <div class="step-visual">
+      <div class="float-anim">
+        <div class="phone-frame">
+          <img src="calendar-app.png" alt="Healobi calendar with integrated daily schedule and mental support activities">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 05 SUSTAIN -->
+<div class="step-section">
+  <div class="step-grid reveal">
+    <div class="step-text">
+      <div class="step-number">05 Sustain</div>
+      <h3 class="step-headline">Personal. Continuous.<br>Sustained.</h3>
+      <p class="step-body">
+        Routine determines whether mental care works. Healobi builds <strong>continuity</strong>.<br><br>
+        Not just moments of support, but sustained resilience.
+      </p>
+    </div>
+    <div class="step-visual">
+      <div class="float-anim">
+        <div class="phone-frame" style="max-width: 300px;">
+          <img src="weekly-summary.png" alt="Healobi Week 1 Summary with body signals overview, values tracking, and weekly insights">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTEGRATION STATEMENT -->
+<section class="integration">
+  <div class="container reveal">
+    <div class="section-label">The System</div>
+    <h2 class="section-title">Not separate tools.<br><span class="integration-accent">One system.</span></h2>
+    <p class="integration-body">
+      <strong>Biosignals</strong> detect.&ensp;<strong>ACT-based micro-actions</strong> intervene.&ensp;<strong>Calendar design</strong> sustains.<br><br>
+      Healobi connects them into one continuous support loop.<br>
+      That's what makes personalization <em>real</em>.
+    </p>
+    <div class="loop-visual">
+      <div class="loop-step"><span class="loop-node">Detect</span><span class="loop-arrow">→</span></div>
+      <div class="loop-step"><span class="loop-node">Respond</span><span class="loop-arrow">→</span></div>
+      <div class="loop-step"><span class="loop-node">Verify</span><span class="loop-arrow">→</span></div>
+      <div class="loop-step"><span class="loop-node">Learn</span><span class="loop-arrow">→</span></div>
+      <div class="loop-step"><span class="loop-node">Sustain</span><span class="loop-arrow" style="opacity:0.2">↻</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="waitlist-final">
+  <div class="final-cta-bg"></div>
+  <div class="container reveal">
+    <div class="section-label">Get Started</div>
+    <h2 class="section-title">Build support that<br>fits your day.</h2>
+    <button class="btn-primary" style="font-size:1rem; padding:1.1rem 3rem;">
+      Join Waitlist
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <p class="final-subtext">Early access launching soon.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="healobi-logo-orange.png" alt="Healobi">
+  </div>
+  <div class="footer-note">© 2026 Healobi. All rights reserved.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  const navWrapper = document.getElementById('navWrapper');
+  window.addEventListener('scroll', () => {
+    navWrapper.classList.toggle('scrolled', window.scrollY > 80);
+  });
+</script>
+</body>
+</html>
